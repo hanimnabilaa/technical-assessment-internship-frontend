@@ -1,0 +1,43 @@
+<div style="max-width: 600px; margin: 2rem auto; font-family: sans-serif;">
+  <h2>Angular Contact Form</h2>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <label>Name</label><br>
+    <input formControlName="name"><br>
+    @if (form.controls.name.touched && form.controls.name.invalid) {
+      <small style="color: red;">Name is required (at least 2 characters)</small><br>
+    }
+
+    <label>Email</label><br>
+    <input formControlName="email"><br>
+    @if (form.controls.email.touched && form.controls.email.invalid) {
+      <small style="color: red;">A valid email is required</small><br>
+    }
+
+    <label>Message</label><br>
+    <textarea formControlName="message"></textarea><br>
+    @if (form.controls.message.touched && form.controls.message.invalid) {
+      <small style="color: red;">Message is required (at least 10 characters)</small><br>
+    }
+
+    <button type="submit" [disabled]="form.invalid || loading()">
+      {{ loading() ? 'Sending...' : 'Send' }}
+    </button>
+  </form>
+
+  @if (error()) {
+    <p style="color: red;">{{ error() }}</p>
+  }
+
+  @if (response()) {
+    <h3>Server response (HTTP POST)</h3>
+    <pre>{{ response() | json }}</pre>
+  }
+
+  <h3>Latest posts (HTTP GET)</h3>
+  <ul>
+    @for (post of posts(); track post.id) {
+      <li>{{ post.title }}</li>
+    }
+  </ul>
+</div>
